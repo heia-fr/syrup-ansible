@@ -1,0 +1,7 @@
+- name: Copy greenlight file
+  ansible.builtin.get_url:
+    url: 'https://github.com/supcik/greenlight/releases/download/v{{ greenlight_version }}/greenlight-v{{ greenlight_version }}.html'
+    dest: /var/local/greenlight.html
+    mode: '0644'
+    # force: false prevents overwriting the file if a user already customized it
+    force: true

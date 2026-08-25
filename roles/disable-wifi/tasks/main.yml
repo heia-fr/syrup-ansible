@@ -1,0 +1,5 @@
+- name: Disable Wi-Fi
+  ansible.builtin.lineinfile:
+    path: /boot/firmware/config.txt
+    search_string: 'dtoverlay=disable-wifi'
+    line: dtoverlay=disable-wifi

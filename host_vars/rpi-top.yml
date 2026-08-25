@@ -1,0 +1,3 @@
+---
+raspi_off_mqtt_broker_url: 'tcp://heia-ms-pi-ctrl.lan:1883'
+raspi_off_mqtt_base_topic: 'heiafr/ms/raspi-off/rpi-video'

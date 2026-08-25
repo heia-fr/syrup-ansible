@@ -1,0 +1,10 @@
+users:
+  - user: pi
+    key: 'https://github.com/supcik.keys'
+    comment: 'Jacques Supcik'
+  - user: pi
+    key: 'https://github.com/fooltinkerer.keys'
+    comment: 'Luca Haab'
+  - user: pi
+    key: 'https://github.com/heia-fr-maeder.keys'
+    comment: 'Michael Maeder'

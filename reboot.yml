@@ -1,0 +1,6 @@
+---
+- hosts: all
+  become: true
+  tasks:
+    - name: 'Rebooting system'
+      ansible.builtin.reboot:

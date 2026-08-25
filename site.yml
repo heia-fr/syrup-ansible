@@ -1,0 +1,59 @@
+- name: Raspberry Pi Kiosk Setup
+  hosts: kiosk
+  become: true
+
+  roles:
+    - role: ch-deb
+      tags: ch-deb
+
+    - role: common
+      tags: common
+
+    - role: tailscale
+      tags: tailscale
+
+    - role: raspi-off
+      tags: raspi-off
+
+    - role: avahi
+      tags: avahi
+
+    - role: disable-wifi
+      tags: disable-wifi
+
+    - role: greenlight
+      tags: greenlight
+
+    - role: mediamtx
+      tags: mediamtx
+
+    - role: kiosk
+      tags: kiosk
+
+    - role: screen-streaming
+      tags: screen-streaming
+
+    - role: docker
+      tags: docker
+
+- name: Can Gateway
+  hosts: rpi-top
+  become: true
+
+  roles:
+    - role: can-bus
+      tags: can-bus
+
+    - role: syrup-video
+      tags: syrup-video
+
+- name: Waveshare Panel
+  hosts: rpi-bottom
+  become: true
+
+  roles:
+    - role: waveshare-panel
+      tags: waveshare-panel
+
+    - role: syrup-ctrl
+      tags: syrup-ctrl

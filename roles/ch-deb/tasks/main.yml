@@ -1,0 +1,30 @@
+- name: Configure Swiss Debian Mirror
+  deb822_repository:
+    name: debian-ch
+    types: deb
+    uris: http://ftp.ch.debian.org/debian
+    suites:
+      - trixie
+      - trixie-updates
+    components:
+      - main
+      - contrib
+      - non-free
+      - non-free-firmware
+    install_python_debian: true
+    signed_by: /usr/share/keyrings/debian-archive-keyring.pgp
+
+- name: Configure Swiss Debian Security Mirror
+  deb822_repository:
+    name: debian-security-ch
+    types: deb
+    uris: http://ftp.ch.debian.org/debian-security
+    suites:
+      - trixie-security
+    components:
+      - main
+      - contrib
+      - non-free
+      - non-free-firmware
+    install_python_debian: true
+    signed_by: /usr/share/keyrings/debian-archive-keyring.pgp

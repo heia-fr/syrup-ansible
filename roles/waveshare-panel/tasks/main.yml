@@ -1,0 +1,10 @@
+- name: Configure boot firmware
+  ansible.builtin.lineinfile:
+    path: /boot/firmware/config.txt
+    search_string: 'dtoverlay=vc4-kms-dsi-waveshare-panel'
+    line: dtoverlay=vc4-kms-dsi-waveshare-panel,11_9_inch,rotation=90
+
+- name: Add xinput package
+  package:
+    name: xinput
+    state: present

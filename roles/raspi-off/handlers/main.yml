@@ -1,0 +1,7 @@
+- name: Restart Raspi-Off service
+  systemd:
+    name: raspi-off
+    state: restarted
+    enabled: yes
+  become: yes
+  become_user: root

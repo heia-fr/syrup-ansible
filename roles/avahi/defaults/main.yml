@@ -1,0 +1,3 @@
+go_avahi_cname_version: '2.6.1'
+go_avahi_cname_os: 'linux'
+go_avahi_cname_arch: 'arm64'

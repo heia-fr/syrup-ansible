@@ -1,0 +1,14 @@
+- name: Install Raspi-Off package
+  apt:
+    deb: https://github.com/supcik/raspi-off/releases/download/v{{ raspi_off_version }}/raspi-off_{{ raspi_off_version }}_linux_arm64.deb
+  become: yes
+  become_user: root
+
+- name: Configure Raspi-Off
+  template:
+    src: raspi-off.j2
+    dest: /etc/default/raspi-off
+  become: yes
+  become_user: root
+  notify:
+    - Restart Raspi-Off service

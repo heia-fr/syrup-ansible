@@ -1,0 +1,68 @@
+---
+- name: Ensure Avahi daemon is installed
+  ansible.builtin.apt:
+    name: avahi-daemon
+    state: present
+    update_cache: yes
+
+- name: Download go-avahi-cname
+  ansible.builtin.unarchive:
+    src: 'https://github.com/grishy/go-avahi-cname/releases/download/v{{ go_avahi_cname_version }}/go-avahi-cname_{{ go_avahi_cname_version }}_{{ go_avahi_cname_os }}_{{ go_avahi_cname_arch }}.tar.gz'
+    dest: '/usr/local/bin/'
+    remote_src: true
+    mode: '0755'
+    extra_opts:
+      - 'go-avahi-cname'
+  notify: Restart avahi
+
+- name: Deploy custom Avahi service configurations
+  ansible.builtin.template:
+    src: avahi-service.j2
+    dest: '/etc/avahi/services/{{ item.service_name }}.service'
+    owner: root
+    group: root
+    mode: '0644'
+  loop: '{{ avahi_services }}'
+  notify: Restart avahi
+  when:
+    - avahi_services is defined and avahi_services | length > 0
+
+- name: Ensure Avahi is started and enabled
+  ansible.builtin.systemd:
+    name: avahi-daemon
+    state: started
+    enabled: yes
+
+- name: Install systemd service unit
+  ansible.builtin.template:
+    src: go-avahi-cname.service.j2
+    dest: /etc/systemd/system/go-avahi-cname.service
+    mode: '0644'
+  when:
+    - ansible_facts["system"] | lower == 'linux'
+    - ansible_facts["service_mgr"] == 'systemd'
+    - avahi_cnames is defined and avahi_cnames | length > 0
+  notify:
+    - Reload systemd
+    - Restart go-avahi-cname
+
+- name: Ensure go-avahi-cname service is enabled and started
+  ansible.builtin.systemd:
+    name: go-avahi-cname
+    enabled: true
+    state: started
+    daemon_reload: true
+  when:
+    - ansible_facts["system"] | lower == 'linux'
+    - ansible_facts["service_mgr"] == 'systemd'
+    - avahi_cnames is defined and avahi_cnames | length > 0
+
+- name: Ensure go-avahi-cname is started and enabled
+  ansible.builtin.systemd:
+    name: go-avahi-cname
+    state: started
+    enabled: yes
+  when:
+    - ansible_facts["system"] | lower == 'linux'
+    - ansible_facts["service_mgr"] == 'systemd'
+    - avahi_cnames is defined and avahi_cnames | length > 0

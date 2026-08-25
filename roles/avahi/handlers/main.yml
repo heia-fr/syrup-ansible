@@ -1,0 +1,11 @@
+---
+- name: Restart avahi
+  ansible.builtin.systemd:
+    name: avahi-daemon
+    state: restarted
+
+- name: Restart go-avahi-cname
+  ansible.builtin.systemd:
+    name: go-avahi-cname
+    state: restarted
+  when: avahi_cnames is defined and avahi_cnames | length > 0

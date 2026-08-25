@@ -1,0 +1,50 @@
+
+services:
+  mqtt:
+    image: eclipse-mosquitto:latest
+    restart: always
+    ports:
+      - "1883:1883/tcp"
+      - "8090:8090"
+    volumes:
+      - ./mosquitto.conf:/mosquitto/config/mosquitto.conf
+    environment:
+      - TZ=Europe/Zurich
+
+  syrup-controller:
+    image: ghcr.io/heia-fr/syrup-controller:latest
+    restart: always
+    devices:
+      - "/dev/ttyUSB0:/dev/ttyUSB0"
+    group_add:
+      - dialout
+    command: ["--mqtt-url", "mqtt://mqtt:1883"]
+    environment:
+      - TZ=Europe/Zurich
+    depends_on:
+      - mqtt
+
+  syrup-chooser:
+    image: ghcr.io/heia-fr/syrup-chooser:latest
+    restart: always
+    ports:
+      - "80:3000"
+    environment:
+      - TZ=Europe/Zurich
+    depends_on:
+      - mqtt
+      - syrup-controller
+
+  node-red:
+    image: nodered/node-red
+    restart: always
+    ports:
+      - "1880:1880"
+    volumes:
+      - ./node-red/data:/data
+    environment:
+      - TZ=Europe/Zurich
+    links:
+      - "mqtt:mqtt-broker"
+      - "mqtt:mosquitto"
+      - "mqtt:broker"

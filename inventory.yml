@@ -1,0 +1,18 @@
+all:
+  hosts:
+    rpi-top:
+      ansible_host: heia-ms-pi-video.crayfish-velociraptor.ts.net
+      ansible_user: pi
+      app_server_url: 'http://localhost:5000/?B=ws://mqtt.lan:8090&T=heiafr/ms/video'
+      kiosk_url: 'file:///var/local/greenlight.html?url={{ app_server_url | urlencode }}'
+
+    rpi-bottom:
+      ansible_host: heia-ms-pi-ctrl.crayfish-velociraptor.ts.net
+      ansible_user: pi
+      app_server_url: 'http://localhost:80'
+      kiosk_url: 'file:///var/local/greenlight.html?url={{ app_server_url | urlencode }}'
+
+kiosk:
+  hosts:
+    rpi-top:
+    rpi-bottom:

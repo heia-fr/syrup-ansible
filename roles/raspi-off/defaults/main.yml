@@ -1,0 +1,3 @@
+raspi_off_version: '0.1.3'
+raspi_off_mqtt_broker_url: 'tcp://mqtt.local:1883'
+raspi_off_mqtt_base_topic: 'raspi-off'

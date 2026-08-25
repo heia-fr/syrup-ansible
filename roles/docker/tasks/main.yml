@@ -1,0 +1,30 @@
+- name: Install required packages for Docker
+  apt:
+    name: [ca-certificates, curl, python3-debian]
+    update_cache: yes
+
+- name: Add Docker's official repository
+  deb822_repository:
+    name: docker
+    types: deb
+    uris: https://download.docker.com/linux/debian
+    suites: '{{ ansible_facts["distribution_release"] }}'
+    components: stable
+    signed_by: https://download.docker.com/linux/debian/gpg
+
+- name: Install Docker Engine
+  apt:
+    name: docker-ce
+    update_cache: yes
+    state: present
+
+- name: Install docker-compose
+  apt:
+    name: docker-compose-plugin
+    state: present
+
+- name: Make pi user execute docker commands
+  user:
+    name: pi
+    groups: docker
+    append: yes

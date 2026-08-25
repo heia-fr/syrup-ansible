@@ -1,0 +1,25 @@
+---
+avahi_services:
+  - service_name: 'mqtt-broker'
+    name: 'MQTT Broker'
+    type: '_mqtt._tcp'
+    port: 1883
+  - service_name: 'node-red'
+    name: 'Node-RED Web Server'
+    type: '_http._tcp'
+    port: 1880
+avahi_cnames:
+  - 'mqtt.local.'
+  - 'node-red.local.'
+kiosk_use_hdmi: false
+kiosk_chrome_window_size: '1480,320'
+kiosk_kernel_video: 'DSI-1:320x1480@60'
+kiosk_xrandr_output: 'DSI-1'
+kiosk_xrandr_mode: '320x1480'
+kiosk_xrandr_rate: '60'
+kiosk_xrandr_rotate: 'right'
+kiosk_xinit_pre_chromium: |
+  xinput set-prop "pointer:Goodix Capacitive TouchScreen" "Coordinate Transformation Matrix" 0 1 0 -1 0 1 0 0 1 &
+
+raspi_off_mqtt_broker_url: 'tcp://heia-ms-pi-ctrl.lan:1883'
+raspi_off_mqtt_base_topic: 'heiafr/ms/raspi-off/rpi-ctrl'

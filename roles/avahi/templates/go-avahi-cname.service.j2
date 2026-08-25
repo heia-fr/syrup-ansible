@@ -1,0 +1,12 @@
+[Unit]
+Description=Dynamic mDNS Alias for MQTT
+After=avahi-daemon.service
+Requires=avahi-daemon.service
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/go-avahi-cname cname {{ avahi_cnames | join(' ') }}
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,26 @@
+- name: Create stack directory
+  ansible.builtin.file:
+    path: /opt/stack
+    state: directory
+    owner: root
+    group: root
+    mode: '0755'
+
+- name: Create syrup-ctrl directory
+  ansible.builtin.file:
+    path: /opt/stack/syrup-ctrl
+    state: directory
+    mode: '0755'
+    owner: root
+    group: root
+
+- name: Copy files to syrup-ctrl directory
+  ansible.builtin.copy:
+    src: '{{ item }}'
+    dest: /opt/stack/syrup-ctrl/
+    owner: root
+    group: root
+    mode: '0644'
+  loop:
+    - compose.yaml
+    - mosquitto.conf

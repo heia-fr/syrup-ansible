@@ -1,0 +1,14 @@
+[Unit]
+Description=Configure CAN interfaces
+After=systemd-udev-settle.service
+Wants=systemd-udev-settle.service
+ConditionPathExists=/sys/class/net/can0
+ConditionPathExists=/sys/class/net/can1
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/configure-can-interfaces.sh
+RemainAfterExit=true
+
+[Install]
+WantedBy=multi-user.target
