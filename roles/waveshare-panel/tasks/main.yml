@@ -8,3 +8,11 @@
   package:
     name: xinput
     state: present
+
+- name: Calibrate Touch Screen
+  ansible.builtin.copy:
+    src: 40-goodix-touch.conf
+    dest: /etc/X11/xorg.conf.d/40-goodix-touch.conf
+    owner: root
+    group: root
+    mode: '0644'
