@@ -1,0 +1,7 @@
+- name: Restart Raspi-Off service
+  ansible.builtin.systemd:
+    name: raspi-off
+    state: restarted
+    enabled: true
+  become: true
+  become_user: root

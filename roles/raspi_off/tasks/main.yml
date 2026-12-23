@@ -1,0 +1,15 @@
+- name: Install Raspi-Off package
+  ansible.builtin.apt:
+    deb: https://github.com/supcik/raspi-off/releases/download/v{{ raspi_off_version }}/raspi-off_{{ raspi_off_version }}_linux_arm64.deb
+  become: true
+  become_user: root
+
+- name: Configure Raspi-Off
+  ansible.builtin.template:
+    src: raspi-off.j2
+    dest: /etc/default/raspi-off
+    mode: '0644'
+  become: true
+  become_user: root
+  notify:
+    - Restart Raspi-Off service

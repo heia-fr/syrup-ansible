@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2026 Jacques Supcik <jacques.supci@hes-so.ch>
+#
+# SPDX-License-Identifier: MIT
+---
+- name: Test the screen_streaming role
+  hosts: localhost
+  remote_user: root
+  roles:
+    - screen_streaming

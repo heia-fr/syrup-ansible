@@ -3,14 +3,14 @@
 # SPDX-License-Identifier: MIT
 ---
 - name: Validate system requirements
-  assert:
+  ansible.builtin.assert:
     that:
       - ansible_facts["system"] | lower == 'linux'
       - ansible_facts["service_mgr"] == 'systemd'
     fail_msg: 'This role requires a Linux system with systemd as the service manager.'
 
 - name: Install required packages
-  package:
+  ansible.builtin.package:
     name: '{{ item }}'
     state: present
   loop:
@@ -28,6 +28,8 @@
     mode: '0755'
   when:
     - ansible_facts["system"] | lower == 'linux'
+  notify:
+    - Restart kiosk
 
 - name: Fix Xwrapper.config for anybody rights
   ansible.builtin.lineinfile:

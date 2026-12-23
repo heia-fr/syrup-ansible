@@ -1,5 +1,6 @@
 ---
-- hosts: all
+- name: Reboot all hosts
+  hosts: all
   become: true
   tasks:
     - name: 'Rebooting system'

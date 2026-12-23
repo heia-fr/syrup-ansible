@@ -8,8 +8,6 @@ unclutter -idle 0.5 -root &   # hides mouse cursor, optional package
 xrandr --output {{ kiosk_xrandr_output }} --mode {{ kiosk_xrandr_mode }} --rate {{ kiosk_xrandr_rate }} --rotate {{ kiosk_xrandr_rotate }} &
 sleep 2
 
-{{ kiosk_xinit_pre_chromium }}
-
 chromium --kiosk \
   --window-position={{ kiosk_chrome_window_position }} \
   --window-size={{ kiosk_chrome_window_size }} \

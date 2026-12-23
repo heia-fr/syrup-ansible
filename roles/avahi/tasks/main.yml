@@ -3,11 +3,11 @@
   ansible.builtin.apt:
     name: avahi-daemon
     state: present
-    update_cache: yes
+    update_cache: true
 
 - name: Download go-avahi-cname
   ansible.builtin.unarchive:
-    src: 'https://github.com/grishy/go-avahi-cname/releases/download/v{{ go_avahi_cname_version }}/go-avahi-cname_{{ go_avahi_cname_version }}_{{ go_avahi_cname_os }}_{{ go_avahi_cname_arch }}.tar.gz'
+    src: '{{ avahi_go_cname_base_url }}/go-avahi-cname_{{ avahi_go_cname_version }}_{{ avahi_go_cname_os }}_{{ avahi_go_cname_arch }}.tar.gz'
     dest: '/usr/local/bin/'
     remote_src: true
     mode: '0755'
@@ -31,7 +31,7 @@
   ansible.builtin.systemd:
     name: avahi-daemon
     state: started
-    enabled: yes
+    enabled: true
 
 - name: Install systemd service unit
   ansible.builtin.template:
@@ -61,7 +61,7 @@
   ansible.builtin.systemd:
     name: go-avahi-cname
     state: started
-    enabled: yes
+    enabled: true
   when:
     - ansible_facts["system"] | lower == 'linux'
     - ansible_facts["service_mgr"] == 'systemd'

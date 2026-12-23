@@ -1,0 +1,66 @@
+services:
+  mqtt:
+    image: eclipse-mosquitto:2.1.2-alpine
+    restart: always
+    ports:
+      - "1883:1883/tcp"
+      - "8090:8090"
+    volumes:
+      - ./mosquitto.conf:/mosquitto/config/mosquitto.conf
+    environment:
+      - TZ=Europe/Zurich
+
+  syrup-controller:
+    image: ghcr.io/heia-fr/syrup-controller:v0.5.0
+    restart: always
+    devices:
+      - "/dev/ttyUSB0:/dev/ttyUSB0"
+    group_add:
+      - dialout
+    command: ["--mqtt-url", "mqtt://mqtt:1883"]
+    environment:
+      - TZ=Europe/Zurich
+    depends_on:
+      - mqtt
+
+  erg-gateway:
+    image: ghcr.io/heia-fr/syrup-erg-gateway:v0.1.0
+    restart: always
+    network_mode: host
+    env_file: .env
+    volumes:
+      - /run/dbus:/run/dbus:ro # BlueZ over the host's system D-Bus
+    # SIGTERM closes the BLE connections cleanly; leave it time to do so.
+    stop_grace_period: 15s
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+    depends_on:
+      - mqtt
+
+  syrup-chooser:
+    image: ghcr.io/heia-fr/syrup-chooser:0.2.1
+    restart: always
+    ports:
+      - "80:3000"
+    environment:
+      - TZ=Europe/Zurich
+    depends_on:
+      - mqtt
+      - syrup-controller
+
+  node-red:
+    image: nodered/node-red:5.0.9
+    restart: always
+    ports:
+      - "1880:1880"
+    volumes:
+      - ./node-red/data:/data
+    environment:
+      - TZ=Europe/Zurich
+    links:
+      - "mqtt:mqtt-broker"
+      - "mqtt:mosquitto"
+      - "mqtt:broker"

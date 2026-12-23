@@ -1,9 +1,10 @@
 ---
-- hosts: all
+- name: Upgrade OS on all hosts
+  hosts: all
   become: true
   tasks:
     - name: 'Upgrade OS'
       ansible.builtin.apt:
-        update_cache: yes
+        update_cache: true
         upgrade: dist
         autoremove: true
