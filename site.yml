@@ -3,7 +3,7 @@
   become: true
 
   roles:
-    - role: ch-deb
+    - role: ch_deb
       tags: ch-deb
 
     - role: common
@@ -12,13 +12,13 @@
     - role: tailscale
       tags: tailscale
 
-    - role: raspi-off
+    - role: raspi_off
       tags: raspi-off
 
     - role: avahi
       tags: avahi
 
-    - role: disable-wifi
+    - role: disable_wifi
       tags: disable-wifi
 
     - role: greenlight
@@ -30,7 +30,7 @@
     - role: kiosk
       tags: kiosk
 
-    - role: screen-streaming
+    - role: screen_streaming
       tags: screen-streaming
 
     - role: docker
@@ -41,10 +41,10 @@
   become: true
 
   roles:
-    - role: can-bus
+    - role: can_bus
       tags: can-bus
 
-    - role: syrup-video
+    - role: syrup_video
       tags: syrup-video
 
 - name: Waveshare Panel
@@ -52,8 +52,8 @@
   become: true
 
   roles:
-    - role: waveshare-panel
+    - role: waveshare_panel
       tags: waveshare-panel
 
-    - role: syrup-ctrl
+    - role: syrup_ctrl
       tags: syrup-ctrl

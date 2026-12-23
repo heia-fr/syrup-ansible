@@ -17,5 +17,8 @@
   when:
     - ansible_facts["system"] | lower == 'linux'
     - ansible_facts["service_mgr"] == 'systemd'
-  # Prevent errors if the systemd service file hasn't been created yet
-  ignore_errors: true
+  register: kiosk_restart_result
+  # Tolerate only a missing unit (service file not created yet)
+  failed_when:
+    - kiosk_restart_result is failed
+    - "'Could not find the requested service' not in (kiosk_restart_result.msg | default(''))"

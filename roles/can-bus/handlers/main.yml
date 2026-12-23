@@ -1,2 +1,0 @@
-- name: "Reload rules"
-  ansible.builtin.command: udevadm control --reload-rules

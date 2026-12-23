@@ -3,4 +3,4 @@
     user: '{{ item.user }}'
     key: '{{ item.key }}'
     comment: '{{ item.comment }}'
-  loop: '{{ users }}'
+  loop: '{{ common_users }}'

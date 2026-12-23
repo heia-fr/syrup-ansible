@@ -1,0 +1,14 @@
+# Serial numbers, each with an optional name ("530730246,530730249" works too)
+ERG_SERIALS=530730246=blue,530730249=red
+# ERG_IDLE_TIMEOUT=2.0
+# ERG_LAYOUT=simple  # target, standard, force-curve, pace-boat, per-stroke
+# ERG_SCAN_TIMEOUT=5.0
+# ERG_VERBOSE=false
+# ERG_QUIET=false  # only warnings and errors
+
+# Used by "erg-gateway publish"
+ERG_MQTT_BROKER=192.168.160.209
+# ERG_MQTT_PORT=1883
+# ERG_MQTT_USERNAME=
+# ERG_MQTT_PASSWORD=
+# ERG_MQTT_TOPIC_PREFIX=ht/ms/erg

@@ -1,4 +1,18 @@
+- name: Check whether tailscale is installed
+  ansible.builtin.stat:
+    path: /usr/bin/tailscale
+  register: tailscale_binary
+
 - name: Install tailscale
-  ansible.builtin.shell:
-    cmd: 'curl -fsSL https://tailscale.com/install.sh | sh'
-    creates: /usr/bin/tailscale
+  when: not tailscale_binary.stat.exists
+  block:
+    - name: Download tailscale install script
+      ansible.builtin.get_url:
+        url: https://tailscale.com/install.sh
+        dest: /tmp/tailscale-install.sh
+        mode: '0700'
+
+    - name: Run tailscale install script
+      ansible.builtin.command: sh /tmp/tailscale-install.sh
+      args:
+        creates: /usr/bin/tailscale

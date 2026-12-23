@@ -1,4 +1,4 @@
-users:
+common_users:
   - user: pi
     key: 'https://github.com/supcik.keys'
     comment: 'Jacques Supcik'

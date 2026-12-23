@@ -6,7 +6,7 @@ play target tag="" host="":
     target = "{{ target }}"
     tag = "{{ tag }}"
     host = "{{ host }}"
-    cmd = f"echo ansible-playbook {target}"
+    cmd = f"ansible-playbook {target}"
     if tag:
         cmd += f" --tags {tag}"
     if host:
@@ -16,3 +16,6 @@ play target tag="" host="":
 
 reboot target:
     ansible :{{ target }} -m ansible.builtin.reboot -b 
+
+ssh target:
+    ssh pi@heia-ms-pi-{{ target }}.crayfish-velociraptor.ts.net

@@ -1,0 +1,47 @@
+- name: Create stack directory
+  ansible.builtin.file:
+    path: /opt/stack
+    state: directory
+    owner: root
+    group: root
+    mode: '0755'
+
+- name: Create syrup-ctrl directory
+  ansible.builtin.file:
+    path: /opt/stack/syrup-ctrl
+    state: directory
+    mode: '0755'
+    owner: root
+    group: root
+
+- name: Copy files to syrup-ctrl directory
+  ansible.builtin.copy:
+    src: '{{ item }}'
+    dest: /opt/stack/syrup-ctrl/
+    owner: root
+    group: root
+    mode: '0644'
+  loop:
+    - compose.yaml
+    - mosquitto.conf
+
+# Restricted mode: the file may hold MQTT credentials.
+- name: Copy environment file for docker compose
+  ansible.builtin.copy:
+    src: dot-env
+    dest: /opt/stack/syrup-ctrl/.env
+    owner: root
+    group: root
+    mode: '0600'
+
+# systemd-rfkill saves the state on shutdown and restores it at boot,
+# so unblocking once is persistent.
+- name: Read Bluetooth rfkill state
+  ansible.builtin.command: rfkill list bluetooth
+  register: syrup_ctrl_bt_rfkill
+  changed_when: false
+
+- name: Unblock Bluetooth rfkill
+  ansible.builtin.command: rfkill unblock bluetooth
+  when: "'Soft blocked: yes' in syrup_ctrl_bt_rfkill.stdout"
+  changed_when: true

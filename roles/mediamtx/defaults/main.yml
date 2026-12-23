@@ -26,4 +26,3 @@ mediamtx_download_url: 'https://github.com/bluenviron/mediamtx/releases/download
 mediamtx_supported_systems:
   - 'linux'
   - 'darwin' # macOS is supported by MediaMTX releases
-
