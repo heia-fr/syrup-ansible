@@ -1,6 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Jacques Supcik <jacques.supci@hes-so.ch>
 #
-# SPDX-License-Identifier: MIT---
+# SPDX-License-Identifier: MIT
+---
 - name: Validate system requirements
   block:
     - name: Ensure target Operating System is supported by MediaMTX
@@ -30,7 +31,16 @@
     - '{{ mediamtx_install_dir }}'
     - '{{ mediamtx_config_dir }}'
 
+- name: Read installed MediaMTX version
+  ansible.builtin.command: '{{ mediamtx_install_dir }}/mediamtx --version'
+  register: mediamtx_installed_version
+  changed_when: false
+  # A missing binary is expected on first install
+  failed_when: false
+  check_mode: false
+
 - name: Download and extract MediaMTX binary
+  when: mediamtx_installed_version.stdout | default('') | trim != 'v' ~ mediamtx_version
   ansible.builtin.unarchive:
     src: '{{ mediamtx_download_url }}'
     dest: '{{ mediamtx_install_dir }}'
